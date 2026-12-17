@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="A curated library of practical AI prompts by Mahi. Browse, explore and copy prompts.">
+<title>Mahi AI Library</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#111b2e;--panel2:#16233a;--line:#263650;--text:#eef4ff;--muted:#9eacc2;--accent:#8b9cff;--mint:#8de3ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#24365b 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:34px 22px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:68px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.2px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--mint));display:grid;place-items:center;color:#101827;font-weight:900;font-size:20px}.top small{color:var(--muted)}
+.hero{max-width:720px;margin-bottom:42px}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,66px);line-height:1.04;letter-spacing:-2.6px;margin:14px 0 18px}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);font-size:18px;max-width:620px;margin:0}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 24px}.search{flex:1;min-width:230px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 16px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--accent)}.count{color:var(--muted);font-size:13px;align-self:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.card{background:linear-gradient(145deg,#142139,#101a2c);border:1px solid var(--line);border-radius:19px;padding:22px;display:flex;flex-direction:column;min-height:240px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#6375a5}.tag{color:var(--mint);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px}.card h2{font-size:20px;line-height:1.25;margin:13px 0 9px}.card p{color:var(--muted);font-size:14px;margin:0 0 18px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;margin-bottom:18px}.chip{font-size:11px;color:#c4d0e5;border:1px solid var(--line);padding:4px 8px;border-radius:20px}.actions{display:flex;gap:9px}.btn{border:0;border-radius:10px;padding:10px 14px;font:600 13px inherit;cursor:pointer}.primary{background:var(--accent);color:#0c1424}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.empty{color:var(--muted);padding:28px;border:1px dashed var(--line);border-radius:16px;display:none}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{width:min(760px,calc(100% - 28px));max-height:85vh;background:#101a2c;color:var(--text);border:1px solid var(--line);border-radius:18px;padding:0}dialog::backdrop{background:#020611cc;backdrop-filter:blur(5px)}.modalhead{padding:22px 24px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:start}.modalhead h2{margin:6px 0;font-size:22px}.modalbody{padding:20px 24px;overflow:auto;max-height:58vh;white-space:pre-wrap;color:#d8e2f2;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}.modalfoot{padding:14px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.close{background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer}
+@media(max-width:600px){.wrap{padding:22px 16px 50px}.top{margin-bottom:52px}.hero h1{letter-spacing:-1.5px}.modalbody{padding:16px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark">M</div><div>MAHI AI LIBRARY<br><small>Prompts that help you build</small></div></div><small>Curated by Mahesh Priya</small></header>
+<main>
+<section class="hero"><div class="eyebrow">Explore · Copy · Create</div><h1>Your next idea starts with a <span>prompt.</span></h1><p>A growing collection of practical AI prompts for websites, productivity, learning and creative work. Pick a prompt, customise the details and make it yours.</p></section>
+<div class="tools"><input id="search" class="search" type="search" placeholder="Search prompts by title, topic or keyword…" aria-label="Search prompts"><div class="count" id="count"></div></div>
+<section class="grid" id="grid" aria-live="polite"></section><div class="empty" id="empty">No prompts found. Try another keyword.</div>
+</main>
+<footer><span>© <span id="year"></span> Mahi AI Library</span><span>Built to make AI more useful.</span></footer>
+</div>
+<dialog id="modal"><div class="modalhead"><div><div class="tag" id="modalCategory"></div><h2 id="modalTitle"></h2></div><button class="close" id="close" aria-label="Close">×</button></div><div class="modalbody" id="modalContent"></div><div class="modalfoot"><button class="btn secondary" id="copyModal">Copy prompt</button><button class="btn primary" id="done">Done</button></div></dialog>
+<script>
+let prompts=[];
+const grid=document.querySelector('#grid'),search=document.querySelector('#search'),count=document.querySelector('#count'),empty=document.querySelector('#empty'),modal=document.querySelector('#modal');
+function render(){const q=search.value.trim().toLowerCase();const found=prompts.filter(p=>[p.title,p.description,p.category,...(p.tags||[])].join(' ').toLowerCase().includes(q));grid.innerHTML=found.map(p=>'<article class="card"><div class="tag">'+esc(p.category)+'</div><h2>'+esc(p.title)+'</h2><p>'+esc(p.description)+'</p><div class="chips">'+(p.tags||[]).slice(0,4).map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+'</div><div class="actions"><button class="btn primary" data-view="'+esc(p.id)+'">View prompt</button><button class="btn secondary" data-copy="'+esc(p.id)+'">Copy</button></div></article>').join('');count.textContent=found.length+' prompt'+(found.length===1?'':'s');empty.style.display=found.length?'none':'block'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function get(id){return prompts.find(p=>p.id===id)}
+async function copy(p){try{await navigator.clipboard.writeText(p.content);const old=document.activeElement?.textContent;if(document.activeElement?.tagName==='BUTTON'){document.activeElement.textContent='Copied!';setTimeout(()=>{if(document.activeElement)document.activeElement.textContent=old},1200)}}catch{openPrompt(p);alert('Select and copy the prompt text from the preview.')}} 
+function openPrompt(p){document.querySelector('#modalCategory').textContent=p.category;document.querySelector('#modalTitle').textContent=p.title;document.querySelector('#modalContent').textContent=p.content;modal.showModal();document.querySelector('#copyModal').onclick=()=>copy(p)}
+grid.addEventListener('click',e=>{const v=e.target.closest('[data-view]'),c=e.target.closest('[data-copy]');if(v)openPrompt(get(v.dataset.view));if(c)copy(get(c.dataset.copy))});
+search.addEventListener('input',render);document.querySelector('#close').onclick=()=>modal.close();document.querySelector('#done').onclick=()=>modal.close();document.querySelector('#year').textContent=new Date().getFullYear();
+fetch('./prompts.json').then(r=>{if(!r.ok)throw Error('Could not load prompts');return r.json()}).then(d=>{prompts=d;render()}).catch(()=>{count.textContent='Prompts could not be loaded';empty.style.display='block'});
+</script>
+</body></html>
